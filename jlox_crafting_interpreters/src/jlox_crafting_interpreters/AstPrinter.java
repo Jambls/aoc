@@ -20,6 +20,16 @@ public class AstPrinter implements Expr.Visitor<String> {
 	    if (expr.value == null) return "nil";
 	    return expr.value.toString();
 	  }
+	  
+	  @Override
+	  public String visitVariableExpr(Expr.Variable var) {
+		  return parenthesize("variable", var);
+	  }
+	  
+	  @Override
+	  public String visitAssignExpr(Expr.Assign expr) {
+		  return parenthesize("assign, expr");
+	  }
 
 	  @Override
 	  public String visitUnaryExpr(Expr.Unary expr) {
