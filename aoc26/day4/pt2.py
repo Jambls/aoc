@@ -25,7 +25,7 @@ for line in data:
         if checker(line, newpattern):
             pattern = newpattern
             break
-    print("".join(line), "".join(pattern))
+    # print("".join(line), "".join(pattern))
     total += len(pattern)
 
 print(total)
