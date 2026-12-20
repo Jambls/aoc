@@ -3,7 +3,7 @@ with open("input.txt") as f:
     for line in f:
         puzzle.append(line.strip())
 
-def process(acc, puzzle, index):
+def process_fw(acc, line):
     if "if" in line:
         cond = line.split(' ')[7]
         num = int(line.split(' ')[8])
@@ -17,8 +17,11 @@ def process(acc, puzzle, index):
         return num - acc
 
 def process(acc, puzzle, index):
+    # print(acc, index, puzzle[index])
     if index < 0:
         return acc
+    if acc == None:
+        return None
     line = puzzle[index]
     if '+' in line:
         num = int(line.split(' ')[4])
@@ -31,12 +34,10 @@ def process(acc, puzzle, index):
         num = int(line.split(' ')[8])
         if cond == '<' and not newacc < num or cond == '>' and not newacc > num :
             # newacc isn't valid
-            newacc == None
+            newacc = None
         if cond == '<' and not acc < num or cond == '>' and not acc > num:
             branch = process(acc, puzzle, index -1)
             if branch is not None:
-                return process(branch, puzzle, index -2)
-            else:
                 return branch
     
     return process(newacc, puzzle, index-1)
@@ -44,16 +45,49 @@ def process(acc, puzzle, index):
 
 
 acc = 2026
-result = 0
+results = []
 location = process(acc, puzzle, len(puzzle) -1)
-# while result != 2026:
-#     acc = location
-#     for line in puzzle[::-1]:
-#         acc = process(acc, line)
-#     result = acc
-#     location += 1
+acc = location
+
+def full_process_fw(acc):
+    for line in puzzle:
+        acc = process_fw(acc, line)
+    return acc
 print(location)
+print(full_process_fw(location))
 
+min = location
+while (full_process_fw(min) == 2026):
+    min -= 1000
+min += 1000
+print(min)
 
-print(acc)
-print(len(acc))
+while (full_process_fw(min) == 2026):
+    min -= 1
+min += 1
+print("mid_min", min)
+
+for i in range(min, min-1000000, -1):
+    if full_process_fw(i) == 2026:
+        min = i
+
+print("min", min)
+
+count = 0
+
+for i in range(min, min + 1000):
+    if full_process_fw(i) == 2026:
+        count += 1
+
+print(count)
+
+# for i in range(location-1000, location + 1000):
+#     acc = i
+#     for line in puzzle:
+#         acc = process_fw(acc, line)
+#     if acc == 2026:
+#         results.append(i)
+# print(len(results))
+
+# print(acc)
+# print(len(acc))

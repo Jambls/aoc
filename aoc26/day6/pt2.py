@@ -24,7 +24,7 @@ while (fullpuzzle != puzzle):
 
 #find corner
 # puzzle = fullpuzzle.copy()
-print(fullpuzzle)
+# print(fullpuzzle)
 
 corners = []
 edges= []
